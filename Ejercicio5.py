@@ -9,10 +9,12 @@
 #Las cantidades no válidas y las opciones que no existen deben mostrar un mensaje de error. Los saldos se muestran con dos decimales.
 
 #primero declaro las variables
-saldo = 200
 opcion = 0
+operaciones = 0
 
-print("Saldo inicial (€):", saldo)
+#pido el saldo inicial con float
+saldo = float(input("Saldo inicial (€): "))
+
 #uso el while para que cada vez que haces algo vuelva a darte las opciones, te doy las cuatro opciones y el valor de opcion para que elijas una
 while opcion != 4:
     print("1. Ingresar")
@@ -28,7 +30,9 @@ while opcion != 4:
 #si el ingreso es mayor que cero lo suma al saldo
         if ingreso > 0:
             saldo = saldo + ingreso
-            print("Ingreso realizado. Saldo:", saldo, "€")
+#cada ingreso correcto suma una operacion
+            operaciones = operaciones + 1
+            print(f"Ingreso realizado. Saldo: {saldo:.2f} €")
 #de lo contrario uso el else para decirte que el importe debe ser mayor que 0
         else:
             print("Error: el importe debe ser mayor que 0")
@@ -45,6 +49,8 @@ while opcion != 4:
 #de lo contrario hace el proceso de retirar. hago calculos y tambien calculo los billetes
         else:
             saldo = saldo - retirada
+#cada retirada correcta suma una operacion
+            operaciones = operaciones + 1
             billetes50 = retirada // 50
             resto = retirada % 50
             billetes20 = resto // 20
@@ -54,15 +60,16 @@ while opcion != 4:
             print("Billetes de 20:", billetes20)
             print("Billetes de 10:", billetes10)
 #te dice que se ha realizado la retirada y te dice tu saldo
-            print("Retirada realizada. Saldo:", saldo, "€")
+            print(f"Retirada realizada. Saldo: {saldo:.2f} €")
 
 #si eliges la opcion tres te dice cual es tu saldo
     elif opcion == 3:
-        print("Saldo:", saldo, "€")
+        print(f"Saldo: {saldo:.2f} €")
 
-#si eliges la opcion 4 termina el proceso y te dice tu saldo final
+#si eliges la opcion 4 termina el proceso y te dice las operaciones y tu saldo final
     elif opcion == 4:
-        print("Saldo final:", saldo, "€")
+        print("Operaciones realizadas:", operaciones)
+        print(f"Saldo final: {saldo:.2f} €")
 #si metes una opcion que no esta te dice que no es valida
     else:
         print("Opción no válida")

@@ -24,6 +24,6 @@ while intentos < 3 and acertada == False:
 
 #si esta acertada te lo dice y tambien te dice en cuantos intentos lo has hecho. con el else te dice que la cuenta esta bloqueada
 if acertada:
-    print("Acceso concedido en", 3 - intentos, "intentos.")
+    print("Acceso concedido en", intentos, "intentos.")
 else:
     print("Cuenta bloqueada.")
